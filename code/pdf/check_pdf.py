@@ -8,8 +8,8 @@
 #          fuente aparezca en el PDF en fragmentos de 60 caracteres. Con
 #          --expect-doc-id compara el identificador con el de la edición. Un
 #          PDF que no pasa no se publica.
-# Inputs:  <repo>/pdf/articulos/<fecha>-<slug>.pdf,
-#          articulo-pdf/build/<slug>/{meta.yaml, reference.txt}
+# Inputs:  <repo>/outputs/pdf/<fecha>-<slug>.pdf,
+#          code/pdf/build/<slug>/{meta.yaml, reference.txt}
 # Outputs: mensajes en la consola; termina con código 1 si hay problemas
 # ============================================================
 
@@ -108,7 +108,7 @@ def check_text(pdf: Path, reference: Path) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verifica el PDF de un artículo.")
     parser.add_argument("pdf", type=Path, help="PDF escrito por build_pdf.py")
-    parser.add_argument("--slug", help="carpeta en articulo-pdf/build/; por defecto, el nombre del PDF sin la fecha")
+    parser.add_argument("--slug", help="carpeta en code/pdf/build/; por defecto, el nombre del PDF sin la fecha")
     parser.add_argument("--expect-doc-id", help="identificador del artículo en la edición de la revista")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")

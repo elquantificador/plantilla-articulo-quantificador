@@ -17,6 +17,6 @@ data/final/*
 article/index.html
 article/*_files/
 
-# Intermedios del PDF del artículo. El PDF final, pdf/articulos/, se versiona.
-articulo-pdf/build/
-articulo-pdf/__pycache__/
+# Intermedios del PDF del artículo. El PDF final, outputs/pdf/, se versiona.
+code/pdf/build/
+code/pdf/__pycache__/

@@ -2,15 +2,15 @@
 # Generar el PDF de un artículo con el diseño de la revista
 # Author: Daniel Sanchez
 # Purpose: Convierte el artículo de un repositorio construido desde esta
-#          plantilla en pdf/articulos/<fecha>-<slug>.pdf, con el diseño en Typst
+#          plantilla en outputs/pdf/<fecha>-<slug>.pdf, con el diseño en Typst
 #          de El Quantificador. El texto se toma tal cual está en el artículo:
 #          no se reescribe ni se resume. Al final escribe en el PDF los
 #          metadatos de autoría y licencia (CC BY-NC 4.0).
 # Inputs:  <repo>/article/index.md (o index.Rmd, con --knit), article/references.bib,
-#          article/citation-es.csl, article/images/, articulo-pdf/typst/,
-#          articulo-pdf/filters/, articulo-pdf/fonts/
-# Outputs: <repo>/pdf/articulos/<fecha>-<slug>.pdf,
-#          articulo-pdf/build/<slug>/ (intermedios, no se versionan)
+#          article/citation-es.csl, article/images/, code/pdf/typst/,
+#          code/pdf/filters/, code/pdf/fonts/
+# Outputs: <repo>/outputs/pdf/<fecha>-<slug>.pdf,
+#          code/pdf/build/<slug>/ (intermedios, no se versionan)
 # ============================================================
 
 # %% 0. Setup
@@ -156,7 +156,7 @@ def to_typst(article: Path, build: Path, body: str, bibliography: str | None, cs
         f"--lua-filter={PACKAGE / 'filters' / 'referencias.lua'}",
         str(source),
     ]
-    # Las imágenes se escriben con ruta desde la raíz de Typst (articulo-pdf/).
+    # Las imágenes se escriben con ruta desde la raíz de Typst (code/pdf/).
     env = {**os.environ, "REVISTA_DIR": build.relative_to(PACKAGE).as_posix()}
     result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", env=env)
     if result.returncode != 0:
@@ -191,7 +191,7 @@ def to_reference(article: Path, build: Path, bibliography: str | None, csl: str)
 def main_typ(meta_name: str, edition: str) -> str:
     # Archivo principal: la misma composición de un artículo suelto que usa la
     # revista en build/typ/articulos/.
-    return f'''// Generado por articulo-pdf/build_pdf.py. No editar a mano.
+    return f'''// Generado por code/pdf/build_pdf.py. No editar a mano.
 #import "../../typst/quantificador.typ": *
 
 #let meta = yaml("{meta_name}")
@@ -381,7 +381,7 @@ def main() -> None:
     main = build / "main.typ"
     main.write_text(main_typ("meta.yaml", str(front.get("edition", ""))), encoding="utf-8")
 
-    target = repo / "pdf" / "articulos" / f"{name}.pdf"
+    target = repo / "outputs" / "pdf" / f"{name}.pdf"
     compile_pdf(main, target, build / "compile.log")
     stamp(
         target,
