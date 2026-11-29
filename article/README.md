@@ -7,6 +7,9 @@ Contiene la versión del artículo que se publica en El Quantificador.
 ## Contenido
 
 - `index.Rmd`: fuente del artículo, con el front matter del sitio.
+- `index.md`: texto publicado, tal como salió en el sitio, con `doc_id`. Es la
+  entrada de `articulo-pdf/build_pdf.py`. No lo edites a mano: una corrección
+  va primero al sitio.
 - `references.bib`: referencias citadas con `@clave`.
 - `citation-es.csl`: estilo de referencias; conserva sus créditos y licencia.
 - `tables/`: tablas usadas por cifras en línea, copiadas por el análisis.

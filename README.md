@@ -43,7 +43,10 @@ versión publicada se genera desde el repositorio del sitio con `blogdown`.
 
 ```text
 MASTER.R               Punto de entrada: ejecuta el pipeline en orden
-article/               Artículo listo para copiar al sitio (index.Rmd)
+article/               Artículo listo para copiar al sitio (index.Rmd) y
+                       texto publicado para el PDF (index.md)
+articulo-pdf/          Generador del PDF del artículo (se ejecuta desde la
+                       plantilla; no hace falta copiarlo)
 code/cleaning/         Descarga y limpieza de cada fuente
 code/analysis/         Cálculos, tablas y figuras
 code/functions/        Funciones compartidas por más de un script
@@ -54,6 +57,7 @@ data/final/            Bases listas para el análisis (no se versionan)
 documentation/         Ficha del artículo, fuentes, diccionarios y notas
 outputs/graphs/        Figuras generadas por el código
 outputs/tables/        Tablas generadas por el código
+pdf/articulos/         PDF del artículo publicado (se versiona)
 ```
 
 ## Datos
@@ -76,6 +80,26 @@ su publicación.
 Si un gráfico del artículo se publica también en redes o en Visualizaciones,
 se rehace en `graficos-el-quantificador` a partir de una tabla de
 `data/final/` o `outputs/tables/`, con su propia fila en el catálogo.
+
+## PDF del artículo
+
+Cuando el artículo se publica, `article/index.md` guarda el texto tal como
+salió en el sitio, con el identificador `doc_id` de su edición de la revista.
+`pdf/articulos/<fecha>-<slug>.pdf` es el PDF generado a partir de ese texto.
+Los dos se versionan, y el sitio publica el PDF desde este repositorio.
+
+Para generarlo y revisarlo, desde la carpeta de la plantilla:
+
+```text
+python articulo-pdf/build_pdf.py ../este-repo --site ../quantificador
+python articulo-pdf/check_pdf.py ../este-repo/pdf/articulos/<fecha>-<slug>.pdf --expect-doc-id QNT-XXXX-XXXX-XXXX
+```
+
+Un PDF que no pasa `check_pdf.py` no se publica. Luego, en el repositorio del
+sitio, agrega `pdf_repo` al artículo en `revista/editions.yaml` y ejecuta
+`revista/scripts/publish_site.py`. Los requisitos (Typst, Pandoc y Python) y el
+front matter que necesita `index.md` están en
+[`articulo-pdf/README.md`](articulo-pdf/README.md).
 
 ## Licencias y cómo citar
 

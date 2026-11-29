@@ -16,3 +16,7 @@ data/final/*
 # Renders del artículo: se regeneran desde article/index.Rmd
 article/index.html
 article/*_files/
+
+# Intermedios del PDF del artículo. El PDF final, pdf/articulos/, se versiona.
+articulo-pdf/build/
+articulo-pdf/__pycache__/
