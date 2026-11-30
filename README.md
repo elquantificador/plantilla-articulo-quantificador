@@ -20,16 +20,19 @@ salidas) están en [`documentation/ficha.md`](documentation/ficha.md).
    ```
 
 `MASTER.R` descarga los insumos a `data/raw/`, los limpia, calcula los
-resultados y escribe tablas y figuras en `outputs/`. También copia las
-figuras numeradas a `article/images/` y las tablas usadas en el texto a
-`article/tables/`.
+resultados y escribe tablas y figuras en `outputs/`. En un artículo nuevo,
+también copia las figuras numeradas a `article/images/` y las tablas usadas en
+el texto a `article/tables/`. En un artículo ya publicado, `article/` guarda la
+versión publicada y el pipeline no la sobrescribe.
 
 Adapta los scripts y `MASTER.R` a las fuentes y al análisis del artículo.
 La plantilla contiene ejemplos con campos por completar; no es un análisis listo
 para ejecutar. Documenta en la ficha los pasos manuales y las excepciones.
 
 Para ver el artículo, abre `article/index.Rmd` en RStudio y usa Knit. La
-versión publicada se genera desde el repositorio del sitio con `blogdown`.
+versión publicada se genera desde el repositorio del sitio con `blogdown`. Si
+el artículo ya se publicó, su texto está en `article/index.md` y su PDF en
+`outputs/pdf/`.
 
 ## Requisitos
 
